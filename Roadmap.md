@@ -20,12 +20,13 @@ home, mail and calendar, industry and PI, corporation tools,
 the profit pages, the intel system with the Axon companion app,
 the swarm cache, and signed releases with one-command updates.
 
-* **0.7.0.10** is the current release.
-* **0.7.0.11** is in preparation: a reorganized navigation for
-  the market and finance pages, demo and display fixes, and a
-  fitting shakedown ahead of the Fractured Skies expansion.
+* **0.7.1.0** is the current release: a reorganized navigation for
+  the market and finance pages, demo profit charts that render in
+  full, and LP store requirements shown as item icons with price
+  tooltips.
 
-Still ahead in this line: intel completion, meaning deeper
+Still ahead in this line: a fitting shakedown ahead of the
+Fractured Skies expansion; intel completion, meaning deeper
 correlation and synthesis, the local residue tagger, and the
 pass that folds every intel component back into the map as
 layers; the freshness program, keeping warming cycles on the
