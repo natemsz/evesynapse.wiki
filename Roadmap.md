@@ -70,28 +70,30 @@ For pilots who want the companion without handing custody of
 their data to a server, a privacy mode built around a local
 relay is on the roadmap. The shape of it is still being settled.
 
-## Notifications and briefing
+## 0.8.5: Notifications, and the recorded backlog
 
-A dedicated notifications pass lands in the run-up to 1.0: richer kinds,
-better grouping, and finer control over what reaches you and
-when, across in-app, Discord, email digests, and desktop
+Version 0.8.5 is the notifications pass: richer kinds, better
+grouping, and finer control over what reaches you and when,
+across in-app, Discord, email digests, and desktop
 notifications. The briefing deck gains more sources, among them
 trending fits, doctrine changes, and wallet milestones.
 
-## Recorded, not yet assigned to an update
+The rest of the recorded backlog rides the same release:
 
 * Skill-plan optimizer: remap, implant, and accelerator search
   over real stored attributes and clone sets.
 * The route planner and threat map finished as one drawn
   surface.
-* Wormhole chain mapping.
-* A general AI agent over stored data.
-* Russian and Chinese localization, each translated by a top
-  model and verified by a different top model.
 * Item compare, an item browser list view, abyssal contract
   search sliders, moon mining tax, and a mining and gas
   operation dashboard.
 * A browsable, categorized public fits page with ratings.
+
+## Recorded, not yet assigned to an update
+
+* A general AI agent over stored data.
+* Russian and Chinese localization, each translated by a top
+  model and verified by a different top model.
 
 ## 1.0
 
@@ -103,3 +105,7 @@ corporation feature set in place.
 Self-hosting stays a first-class path at every step: signed
 releases, one-command updates, and the swarm cache for instances
 that want to share public data.
+
+## Beyond 1.0
+
+* **1.2** brings wormhole chain mapping.
