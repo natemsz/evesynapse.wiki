@@ -3,39 +3,100 @@
 The general direction, version by version. Themes only: no dates
 are promised, and plans can move as the work teaches us more.
 
+## The goal
+
+EveSynapse is being built into the most complete EVE Online
+companion we know how to make. Full feature parity with the
+established companion apps is the floor, not the ceiling, and on
+top of that an intelligence dashboard that turns raw reports
+into a picture you can act on. One integrated system, never a
+patchwork of disconnected tools.
+
 ## The 0.7 line (current)
 
-The 0.7 line is about breadth and polish on the way to a full
-public release: the intel system, the profit pages, and the market
-tools have all landed in it, alongside steady performance and
-freshness work.
+The 0.7 line is breadth: most of the planned feature set has
+landed in it. Many characters under one account, the widget
+home, mail and calendar, industry and PI, corporation tools,
+the profit pages, the intel system with the Axon companion app,
+the swarm cache, and signed releases with one-command updates.
 
 * **0.7.0.10** is the current release.
-* **0.7.0.11** is in preparation: a reorganized navigation for the
-  market and finance pages, and display fixes across the market
-  tools and the demo.
+* **0.7.0.11** is in preparation: a reorganized navigation for
+  the market and finance pages, demo and display fixes, and a
+  fitting shakedown ahead of the Fractured Skies expansion.
 
-## 0.8
+Still ahead in this line: intel completion, meaning deeper
+correlation and synthesis, the local residue tagger, and the
+pass that folds every intel component back into the map as
+layers; the freshness program, keeping warming cycles on the
+one-minute schedule with the viewed-data promise intact; market
+history and alerts finished out; more home widgets; and the
+signup starting layout.
 
-Version 0.8.0.0 completes the Advanced Market Tools set: the full
-family of market analysis pages, finished to the same standard as
-the scanner, tradefinder, and restock planner already in the app.
+## 0.8: Advanced Market Tools
 
-## Between 0.8 and 1.0
+Version 0.8.0.0 completes the Advanced Market Tools set, all of
+it reading one stored stat pack: trend surfaces and volatility
+screens, the dynamic tree market browser, baskets as tracked
+positions, profit tracking with source attribution and
+corporation rollups, a change feed with price alerts, the LP
+store browser with ISK-per-LP, and the repricer. A versioned
+public read API over the stored aggregates may follow.
 
-* A dedicated notifications pass: richer kinds, better grouping,
-  and finer control over what reaches you and when.
-* Continued work on the home: more widgets, and more of the
-  account's life at a glance.
-* Intel keeps deepening: better synthesis, better correlation,
-  and more of the picture one click from every report.
-* Performance and freshness work throughout: the app stays
-  lightweight, and the data you are looking at stays fresh.
+## Advanced Management Toolset
+
+The corporation and alliance counterpart to the market update:
+a complete management suite built to replace the aging
+self-hosted corp platforms, and to eclipse them.
+
+* Corporation and alliance management refined end to end:
+  doctrines, SRP, groups, fleet operations, alliance-facing
+  pages, and Discord role automation.
+* Upwell structure fitting in the workbench.
+* A migration importer from the incumbent corp platform. It
+  carries only what ESI cannot re-supply: which characters
+  belong to which member, groups and roles, Discord user
+  mappings, op calendar entries, and member notes, with refresh
+  tokens carried on the self-host path only. Doctrines, fits,
+  and SRP history follow as adapters. Passwords and ESI-synced
+  data are never migrated; ESI re-supplies them.
+* A module builder for self-hosters: pick modules from a
+  checklist and the tool resolves the dependency closure and
+  produces a build with only what your group runs.
+
+## Local Data Relay / Privacy Mode
+
+For pilots who want the companion without handing custody of
+their data to a server, a privacy mode built around a local
+relay is on the roadmap. The shape of it is still being settled.
+
+## Notifications and briefing
+
+A dedicated notifications pass lands before 1.0: richer kinds,
+better grouping, and finer control over what reaches you and
+when, across in-app, Discord, email digests, and desktop
+notifications. The briefing deck gains more sources, among them
+trending fits, doctrine changes, and wallet milestones.
+
+## Recorded, not yet assigned to an update
+
+* Skill-plan optimizer: remap, implant, and accelerator search
+  over real stored attributes and clone sets.
+* The route planner and threat map finished as one drawn
+  surface.
+* Wormhole chain mapping.
+* A general AI agent over stored data.
+* Russian and Chinese localization, each translated by a top
+  model and verified by a different top model.
+* Item compare, an item browser list view, abyssal contract
+  search sliders, moon mining tax, and a mining and gas
+  operation dashboard.
+* A browsable, categorized public fits page with ratings.
 
 ## 1.0
 
 Version 1.0 is the first full public release: a feature-complete
-companion, built around the customizable widget home for many
+companion built around the customizable widget home for many
 characters under one account, with the full personal and
 corporation feature set in place.
 
