@@ -43,7 +43,7 @@ corporation rollups, a change feed with price alerts, the LP
 store browser with ISK-per-LP, and the repricer. A versioned
 public read API over the stored aggregates may follow.
 
-## Advanced Management Toolset
+## 0.9: Advanced Management Toolset
 
 The corporation and alliance counterpart to the market update:
 a complete management suite built to replace the aging
@@ -72,7 +72,7 @@ relay is on the roadmap. The shape of it is still being settled.
 
 ## Notifications and briefing
 
-A dedicated notifications pass lands before 1.0: richer kinds,
+A dedicated notifications pass lands in the run-up to 1.0: richer kinds,
 better grouping, and finer control over what reaches you and
 when, across in-app, Discord, email digests, and desktop
 notifications. The briefing deck gains more sources, among them
