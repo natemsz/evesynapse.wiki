@@ -10,3 +10,4 @@
 * [Swarm Cache](Swarm-Cache)
 * [Security](Security)
 * [Roadmap](Roadmap)
+* [About the author](Author)
