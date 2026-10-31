@@ -7,8 +7,8 @@ LLC.
 
 The original EveSynapse was built in 2013 by natemsz with element
 and j0ker. The current EveSynapse is his ground-up rewrite of that
-project in Go, developed module by module and released in the open
-with signed builds, in the hope that it is useful to the players of
+project in Go, developed module by module and released in the open,
+in the hope that it is useful to the players of
 the game and to other third-party developers.
 
 This project is dedicated to EVE Online, the game and community he
@@ -19,7 +19,8 @@ the years. o7
 In memory of Matt (j0ker): rest in peace. See you on the other side
 of the Eve Gate.
 
-Special thanks to Sahir and ado for helping fix mistakes and
+Special thanks to Miko for programming help across the rewrite,
+to Sahir and ado for helping fix mistakes and
 answering questions, and to Marti for putting up with constant
 requests to test out features.
 
