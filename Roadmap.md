@@ -17,10 +17,11 @@ patchwork of disconnected tools.
 The 0.7 line is breadth: most of the planned feature set has
 landed in it. Many characters under one account, the widget
 home, mail and calendar, industry and PI, corporation tools,
-the profit pages, the intel system with the Axon companion app,
+the profit pages, a browsable public fits page with ratings,
+the intel system with the Axon companion app,
 the swarm cache, and signed releases with one-command updates.
 
-* **0.7.1.0** is the current release: a reorganized navigation for
+* **0.7.2.1** is the current release: a reorganized navigation for
   the market and finance pages, demo profit charts that render in
   full, and LP store requirements shown as item icons with price
   tooltips.
@@ -88,7 +89,6 @@ The rest of the recorded backlog rides the same release:
 * Item compare, an item browser list view, abyssal contract
   search sliders, moon mining tax, and a mining and gas
   operation dashboard.
-* A browsable, categorized public fits page with ratings.
 
 ## Recorded, not yet assigned to an update
 
