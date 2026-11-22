@@ -14,6 +14,29 @@ signing in. You are equally welcome to install EveSynapse on your own
 machine, or run it as a service for your corporation or alliance,
 including restricting who may sign up.
 
+## Guiding principles
+
+- **Depth and variety both.** We don't sacrifice depth for variety. We spend the extra time to do both.
+- **Accurate data is the altar.** Prices come from EveSynapse's own
+swept orders and stored estimates, with a clearly labeled outside
+fallback only where our own data has a gap, and an honest gap where
+there is no sound figure. We do our own math.
+- **Fresh data, fast pages.** What a user is looking at stays fresh, and
+the user experience does not degrade to save calls or CPU. Work is
+precomputed at ingest, never at render, and every page reads a bounded
+set of rows.
+- **Lightweight without compromise.** Lean, fast, efficient, and
+scalable, without compromising features, power, or security.
+- **Inspired, never copied.** Another tool can inspire a feature.
+EveSynapse's version ships only if it is better, faster, smarter, or
+more integrated than the one that inspired it.
+- **Every instance stands on its own.** The swarm is an accelerator
+where present, never a crutch. An instance budgets its own calls and
+serves its users by itself.
+- **Intel does not guess.** An invented claim filed as fact can move a
+fleet; a missed claim is only missing data. Precision comes before
+recall.
+
 ## What it does
 
 * A customizable home of widgets over every linked character, with a
@@ -31,7 +54,8 @@ including restricting who may sign up.
   item browser.
 * Corporation pages, doctrines, ship replacement, and a Discord bot
   that gives roles from in-game standing.
-* Intel: a killboard, a d-scan parser, intel channels whose reports
+* Intel: a killboard, battle reports from your combat logs
+  matched to their killmails, a d-scan parser, intel channels whose reports
   are parsed and synthesized into a feed, pilot workbenches, and a
   map with your intel laid over it.
 * Notifications in the top bar and by browser push, on a cadence
@@ -57,8 +81,8 @@ The full inventory is on the [Features](Features) page.
   machine, and backups.
 * [Roadmap](Roadmap): where the project is going, version by version.
 
-The repository's README carries the developer documentation: the
-codebase layout, the SSO and caching internals, and the complete
-configuration table.
+[Architecture](Architecture) shows how data moves and how the code is
+organized. [Code Layout](Code-Layout) lists every package, and
+[Configuration](Configuration) has the complete settings table.
 
-Contact: nate@synap6.io, or in game as Burzrujat.
+Contact: nate@evesynapse.app, or in game as Burzrujat.

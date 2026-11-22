@@ -1,5 +1,15 @@
 # Security
 
+## Sign-in and passkeys
+
+Sign-in is EVE SSO. On top of it, EveSynapse runs its own second
+factor: a security key or passkey (WebAuthn), independent of the
+EVE account's own two-factor settings. Any account can enroll
+one. An account with admin access must, and is held at enrollment
+after sign-in until its first key and its recovery codes are set
+up. Recovery codes are issued at enrollment; there is no in-page
+recovery path.
+
 ## Token encryption
 
 Each linked character's EVE access and refresh tokens are stored
@@ -32,10 +42,11 @@ Two things to know before switching it on:
   would present the encrypted values to CCP as tokens, be refused,
   and mark every character as needing a fresh sign-in.
 
-Tokens sealed by earlier builds still open, and the first start
-of a newer build re-seals them in the current format; that upgrade
-is one way, so take a database backup before upgrading if you
-might roll back.
+Tokens sealed by earlier builds (`enc:v1:`, a single SHA-256 of
+the key) still open, and the first start of a newer build
+re-seals them as `enc:v2:` (a proper key derivation, HKDF); a
+build from before that change cannot read `enc:v2:` values, so
+take a database backup before upgrading if you might roll back.
 
 Without a key, tokens are stored unencrypted and the app logs a
 warning at startup.
@@ -72,22 +83,85 @@ with HSM protection, so the key cannot be exported) and unwrapped
 at startup by a KMS Decrypt call authenticated by the instance's
 own identity, an instance principal. Nothing cloud-shaped is
 stored on the machine at all: no credential, no key, only the
-ciphertext and the key's address. The README's "Keeping the key
-off the machine" section has the IAM policy statements and the
-one-time steps for both providers.
+ciphertext and the key's address. OCI authorizes the call
+through IAM: put the instance in a dynamic group (its matching
+rule is `instance.id = '<the instance OCID>'`) and give that
+group this policy statement: `Allow dynamic-group <group> to use
+keys in tenancy`. Keep it in that plain form: a statement
+narrowed with a `where target.key.id = ...` condition looks
+tighter but is not honored on the vault's cryptographic
+endpoint, calls against it are refused, and scoping by
+compartment only helps if the key itself (not just its vault)
+lives in that compartment. Set:
+
+```sh
+TOKEN_KEY_PROVIDER=oci
+TOKEN_KEY_WRAPPED=...              # the key, wrapped by the vault key
+TOKEN_KEY_OCI_KEY_ID=...           # the vault key's OCID
+TOKEN_KEY_OCI_CRYPTO_ENDPOINT=...  # the vault's cryptographic endpoint
+```
+
+Produce `TOKEN_KEY_WRAPPED` once, on the instance, while
+`TOKEN_ENCRYPTION_KEY` is still set: `evesynapse
+-wrap-token-key` prints it (the wrap itself is an
+instance-principal call, so it only works there). Then remove
+`TOKEN_ENCRYPTION_KEY` and restart.
 
 With either provider the app starts and serves at once; the
-unwrap is retried in the background until it succeeds, and a
-fetched key is only used after it has been shown to open the
-stored tokens.
+unwrap is retried in the background until it succeeds, and until
+then stored tokens report their key missing while everything
+else, the public pages included, keeps working. A fetched key
+is only used after it has been shown to open the stored tokens.
+Losing the key service's wrapping key is the same as losing
+`TOKEN_ENCRYPTION_KEY`: the stored tokens cannot be recovered
+and every character signs in once more, so back the key
+service's configuration up with the rest.
 
 The four working credentials (`EVE_CLIENT_SECRET`,
 `DISCORD_CLIENT_SECRET`, `DISCORD_BOT_TOKEN`, `MODEL_API_KEY`)
-can come off the machine the same way: from OCI Secrets with the
-`oci` provider, or wrapped by the key service with the `http`
-provider, each fetched at startup and held in memory only. Each
-credential moves independently; while a fetch is still to land,
-the plain value (when one is set) serves.
+can come off the machine the same way. With the `oci` provider,
+put each in OCI Secrets (in the same vault; the dynamic group
+needs a `read secret-bundles` policy statement alongside the
+key one) and name its OCID in `<name>_OCI_SECRET_ID`: the app
+reads it at startup with the instance's identity and holds it
+in memory only. With the `http` provider, wrap each once with
+the key service's wrap call and store the ciphertext in
+`<name>_WRAPPED`; it is unwrapped through the same endpoint as
+the token key. Each credential moves independently: while a
+fetch is still to land, the plain value (when one is set)
+serves, so add the external source, watch the startup log name
+the credential as loaded, and then take the plain value out. A
+feature whose credential has not landed yet stays off and
+recovers when it does. `SHARED_CACHE_SECRET` is the deliberate
+exception: it stays in `.env`, because it is a proof shared
+with other swarm operators by design, and moving it would buy
+nothing.
+
+### Moving an existing install to a key service
+
+An install already running on `TOKEN_ENCRYPTION_KEY` moves over
+without touching the stored tokens: the key itself never
+changes, only how it is delivered:
+
+1. Back `.env` up.
+2. Wrap the current key. With `oci`, run `evesynapse
+   -wrap-token-key` on the instance (with the `oci` settings
+   above in place; the command prints only the ciphertext).
+   With `http`, post the key to your key service's wrap
+   endpoint once.
+3. Put the complete set into `.env` together: the provider, the
+   wrapped blob, and that provider's settings, while keeping
+   `TOKEN_ENCRYPTION_KEY` for the moment. Never leave a
+   half-written provider in `.env` across a restart: an app
+   that is told to use a provider whose settings are incomplete
+   refuses to start, by design.
+4. Restart. The log shows `token encryption key loaded via the
+   <provider> provider; stored tokens are unlocked`.
+5. Remove `TOKEN_ENCRYPTION_KEY` from `.env` and restart again;
+   the same line must appear. The plaintext key now exists
+   nowhere on the machine.
+6. Rollback at any point: restore the backed-up `.env` and
+   restart.
 
 ## Backups
 

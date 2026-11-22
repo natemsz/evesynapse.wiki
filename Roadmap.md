@@ -4,20 +4,20 @@ The general direction, version by version. Themes only: the
 dates below are targets, not promises, and plans can move as
 the work teaches us more.
 
-Current release: **0.7.2.1**.
+Current release: **1.0.1.2**.
 
 ## The goal
 
 EveSynapse is being built into the most complete EVE Online
 companion we know how to make. Full feature parity with the
-established companion apps is the floor, not the ceiling, and on
-top of that an intelligence dashboard that turns raw reports
+established companion apps comes first, and on top of that an
+intelligence dashboard that turns raw reports
 into a picture you can act on. One integrated system, never a
 patchwork of disconnected tools.
 
 ## The road to 0.9: public beta
 
-Version 0.9 is the public beta, targeted for November 5, 2026.
+Version 0.9 is the public beta.
 The work between here and there, in order:
 
 * The undercut work in its final form: no standalone tool page.
@@ -80,7 +80,9 @@ relay is on the roadmap. The shape of it is still being settled.
 
 ## Recorded, not yet assigned to an update
 
-* A fitting shakedown ahead of the Fractured Skies expansion.
+* A PI colony simulator: lay out a colony on a planet with
+  extractor and production math worked out, and export the
+  layout as a colony template the game can import.
 * Deeper intel correlation across reports.
 * Skill-plan optimization beyond the remap advisor: implant and
   accelerator search over real stored attributes and clone sets.

@@ -9,9 +9,10 @@ fresh, so pages never wait on ESI.
 * **Home**: a customizable overview of widgets over every linked
   character: the briefing, your pilots at a glance, net worth,
   market, industry, and more, in the layout the account chooses.
-* **Map**: the map of New Eden: systems and connections, jump
-  routes, your characters' locations, and the intel your channels
-  carry laid over it.
+* **Map**: the map of New Eden: systems and connections, threat,
+  kill, and sovereignty layers, your characters' locations, and
+  the intel your channels carry laid over it. Its route planner
+  weighs that intel to find the safest, fastest route.
 
 ## Pilot
 
@@ -27,7 +28,8 @@ fresh, so pages never wait on ESI.
 * **Wallet**: balance, journal, and transactions, with the balance
   over time as a chart.
 * **Orders and Contracts**: your characters' market orders and
-  contracts, plus a search over public contracts.
+  contracts, plus a search over public contracts. Beaten orders
+  are surfaced in My Orders, with an undercut digest.
 * **Profit**: per-item trading profit on a pooled FIFO cost basis
   (sales tax paired, broker fees tied, typed gaps where a cost is
   unknown), per-blueprint industry profit three ways (realized, at
@@ -37,8 +39,8 @@ fresh, so pages never wait on ESI.
 * **Mail, Calendar, Contacts**: read and compose mail, follow
   character and corporation events and the op calendar, and see
   contacts with their standings.
-* **Killmails**: your recent kills and losses with values warmed by
-  the worker.
+* **Killmails**: your kills and losses, all time or the last 30
+  days, with values warmed by the worker.
 
 ## Fitting
 
@@ -79,6 +81,11 @@ history, computed at sweep time and read from stored tables.
   what it costs.
 * **Appraisal**: paste a list, a cargo scan, or a fit, and every
   line is priced from stored prices with its basis and age shown.
+* **Contract Search**: a search across public contracts, with
+  EveSynapse's pricing model applied to spot deals on blueprints,
+  abyssals, and more.
+* **Market API**: prices, history, and appraisals over an API
+  for your own tools, with a key from Settings.
 * **Item Browser**: the item database, every type with its group,
   attributes, and market summary.
 
@@ -90,16 +97,25 @@ history, computed at sweep time and read from stored tables.
 * **Doctrines and Corporate Loadouts**: the fleet compositions a
   corporation flies, and the fittings behind them.
 * **Ship Replacement (SRP)**: replacement requests and handling.
+* **Ops**: fleet operations on a shared calendar, with signups
+  and attendance tracked.
 * **Groups**: director-kept lists of characters, used by the
   Discord role rules (see [Discord](Discord)).
 
 ## Intel
 
-* **Killboard**: kills and losses across New Eden from stored data.
+* **Killboard**: kills and losses across New Eden from stored
+  data, with a page for each pilot, corporation, and alliance
+  and their daily statistics.
+* **Pilot Records**: any pilot's kills and losses, the ships
+  they usually fly, and the systems they fight in.
+* **Battle Reports**: fights posted by Axon from your game logs,
+  joined to their killmails, with findings and a timeline: who
+  shot whom, the tackle, and where the damage went.
 * **D-Scan Parser**: paste a directional scan, or local, probe, or
   overview text, and get the interpreted reading: what is there and
   on grid, whose ships they likely are, and the composition at a
-  glance.
+  glance. Two scans can be compared side by side.
 * **Intel Channels**: channels you run or belong to. Reports posted
   to a channel are parsed and synthesized as they land.
 * **Intel Feed**: the synthesized reports from every channel you
@@ -109,11 +125,18 @@ history, computed at sweep time and read from stored tables.
 * **Wars, Incursions, Faction Warfare**: public ESI data, kept in a
   small global store by the worker.
 
-## Cross-cutting
+## Other features
 
+* **Search**: one search box in the top bar over items, pilots,
+  and systems.
+* **Demo**: a demo account that needs no sign-in, for trying the
+  signed-in side before linking a character.
 * **Notifications**: the bell in the top bar, per-kind and
   per-character switches, and browser push (see
   [Notifications](Notifications)).
+* **Passkeys**: sign-in can require a security key or passkey as
+  a second factor; accounts with admin access must have one (see
+  [Security](Security)).
 * **Discord**: account linking, notifications by direct message,
   and a bot that manages roles in corporation and alliance servers
   (see [Discord](Discord)).

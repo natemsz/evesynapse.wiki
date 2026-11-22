@@ -3,13 +3,23 @@
 EveSynapse tells you when something happens to your characters: a
 skill finishes, new mail, a new in-game calendar event, a new op
 planned for one of your corporations, a reminder before an op you
-signed up to starts, a new killmail, planetary extractors
+signed up to starts (10 minutes to 2 hours ahead, your
+choice), a new killmail, planetary extractors
 stopping, an industry job finishing, and watch list alerts.
 
 They show under the bell in the top bar with no setup at all.
-Under **bell, then Settings**, each kind can be switched off
-altogether, or for some of your characters. A character linked
-later starts with everything on.
+Under **bell, then Settings** (`/notifications/settings`), each
+kind can be switched off altogether, or for some of your
+characters: the list beside a kind has a tick box per character
+and can be searched by name. A character linked later starts
+with everything on.
+
+Browser push delivers the same notifications while no EveSynapse
+tab is open, including to a phone with the site installed to its
+home screen. It is off until the server has a key pair, and each
+browser has to be switched on by hand. Nothing asks for
+permission on its own: not opening the site, and not installing
+it as an app.
 
 ## Timing
 
@@ -28,6 +38,7 @@ later starts with everything on.
   itself.
 * When more than three things happen at once, push sends a single
   message with a count instead of one each.
+* A kind switched off in Settings is switched off for push too.
 
 ## Install it as an app
 
@@ -44,7 +55,9 @@ desktop, where it opens in its own window with its own icon.
   Use **Share, then Add to Home Screen**; push only works from the
   installed app there.
 * **Firefox**: installs on desktop with working notifications; on
-  Android it is in the browser's menu.
+  Android it is in the browser's menu. Its notifications are not
+  properly paired with the app's icon and use the default Firefox
+  icon.
 
 ## The Android app
 
@@ -55,15 +68,48 @@ behave as they do there. It exists for people who would rather
 install an app than use Add to Home Screen, and so the site can be
 put on Google Play.
 
-The pipeline's android job builds it: run it by hand from the
+The pipeline's `android` job builds it. Run it by hand from the
 project's pipelines page and download `evesynapse-android` from
-the job's artifacts. With no signing key it makes a debug build
-that shows the browser's address bar. With a signing key it makes
-a release `.apk` (to install directly) and `.aab` (for Google
-Play). The README's Android section has the key setup steps; the
-site's `.env` then names the app with `ANDROID_APP_PACKAGE` and
-`ANDROID_APP_FINGERPRINTS`, and `/.well-known/assetlinks.json`
-vouches for it so the app opens without the address bar.
+the job's artifacts:
+
+* With no signing key set up it makes a debug build, signed with
+  a throwaway key. That installs and works, but shows the
+  browser's address bar, because the site cannot vouch for a key
+  that changes.
+* With a signing key it makes a release `.apk` (to install
+  directly) and `.aab` (for Google Play).
+
+To set up the signing key, once, in Git Bash or any shell with
+OpenSSL (pick your own password; it is typed twice below). The
+base64 line's output goes into the project's CI secrets as
+`ANDROID_KEYSTORE_B64`, and the password as
+`ANDROID_KEYSTORE_PASSWORD`:
+
+```bash
+MSYS_NO_PATHCONV=1 openssl req -x509 -newkey rsa:2048 -sha256 -days 10000 -nodes -subj "/CN=EveSynapse" -keyout android-key.pem -out android-cert.pem
+openssl pkcs12 -export -name evesynapse -inkey android-key.pem -in android-cert.pem -out android.p12
+base64 -w0 android.p12
+openssl x509 -in android-cert.pem -noout -fingerprint -sha256
+```
+
+Keep `android.p12` and its password somewhere safe and out of
+the repository: an app can only be updated by a build signed
+with the same key. The last command prints the fingerprint. Put
+it, and the package name, in the site's `.env` and restart:
+
+```
+ANDROID_APP_PACKAGE=app.evesynapse.twa
+ANDROID_APP_FINGERPRINTS=AB:CD:…
+```
+
+`https://<your site>/.well-known/assetlinks.json` then names the
+app, and the app opens without the address bar. If Google Play
+signs the app for you (Play App Signing), add the fingerprint
+Play Console shows under "App integrity" as well, separated by
+a comma.
+
+A site other than evesynapse.app builds its own app: run the
+workflow with its host and its own package name.
 
 ## Turn push on for the server (once, operator)
 
@@ -102,18 +148,11 @@ offer push to an ordinary tab.
 
 ## If it does not work
 
-* **"Browser notifications are not set up on this server."** The
-  server did not find a usable key pair. Check the three lines are
-  in the `.env` the service reads, and that it was restarted.
-* **"This browser cannot receive push notifications."** The
-  browser has no push support. On iOS, open the installed app, not
-  a Safari tab.
-* **"Notifications from this site are blocked in this browser."**
-  Permission was refused earlier. Allow notifications for the site
-  in the browser's site settings, then reload.
-* **The test says sent, but nothing appears.** The operating
-  system is hiding it: check its notification settings for the
-  browser, and Do Not Disturb or Focus.
-
-The README's Notifications section carries the full table,
-including the push-service cases.
+| What you see | What it means |
+|--------------|---------------|
+| "Browser notifications are not set up on this server." | The server did not find a usable key pair. Check the three lines are in the `.env` the service reads and that it was restarted. A pair that is set but wrong is reported in the log as `browser push is off` |
+| "This browser cannot receive push notifications." | The browser has no push support. On iOS, open the installed app, not a Safari tab |
+| "…the address is not a known browser push service (it is at …)" | The browser subscribed with a push service this server does not send to. The server only sends to the services browsers are known to use (Google's, Mozilla's, Microsoft's and Apple's), so that nobody can make it send requests to an address of their choosing. The message names the host: report it, with the browser, so it can be added |
+| "Notifications from this site are blocked in this browser." | Permission was refused earlier. Allow notifications for the site in the browser's site settings, then reload the page |
+| "The test could not be sent: no browser took the test message" | The push service refused the message. The reason is in the server log (`journalctl -u evesynapse`), on a line starting `push:` |
+| The test says sent, but nothing appears | The operating system is hiding it: check its notification settings for the browser, and Do Not Disturb / Focus |
