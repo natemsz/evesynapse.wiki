@@ -95,12 +95,33 @@ history, computed at sweep time and read from stored tables.
   killmails for the selected character's corporation, each showing
   a plain "needs the role" state when ESI refuses the data.
 * **Doctrines and Corporate Loadouts**: the fleet compositions a
-  corporation flies, and the fittings behind them.
-* **Ship Replacement (SRP)**: replacement requests and handling.
-* **Ops**: fleet operations on a shared calendar, with signups
-  and attendance tracked.
+  corporation, alliance, or community flies, and the fittings
+  behind them.
+* **Ship Replacement (SRP)**: replacement requests and handling
+  for corporations, alliances, and communities.
 * **Groups**: director-kept lists of characters, used by the
   Discord role rules (see [Discord](Discord)).
+
+## Fleets
+
+* **Fleets**: plan a fleet for your corporation, alliance,
+  community, or the public, with sign-ups, attendance, share
+  links, and a calendar file. A pilot can sign up with EVE and no
+  account. EveSynapse asks that pilot for no permissions and keeps
+  no token.
+* **Live Fleet View**: who is in the fleet, read from EVE about
+  once a minute, with roles, tags, and how the fleet compares to
+  its doctrine. Only pilots in the fleet can see it.
+* **Fleet Reports**: kills and losses from killmails, with damage
+  and repairs from the battle logs pilots add through Axon or by
+  upload.
+* **Fleet Ship Replacement**: claim a loss from the fleet it
+  happened on. EVE has no way for a site to give ISK, so claims
+  are paid in game.
+* **Fleet Leaderboards**: points for pilots who fly public fleets.
+* **Communities**: groups of players from any corporation. Anyone
+  can read a community's public page, and a pilot can join or leave
+  with no account. Starting or running one takes an account.
 
 ## Intel
 

@@ -125,6 +125,7 @@ and scopes from the modules themselves.
 | `doctrines` | `doctrines/`: Doctrines and corporate loadouts | `fitting` | `fitview`, `humanize` | |
 | `srp` | `srp/`: Ship Replacement | | `standing`, `humanize` | |
 | `groups` | `groups/`: Groups | | `standing`, `humanize` (no `esi`) | |
+| `communities` | `communities/`: Communities: groups of players outside the game's corporations, with public pages and joining without an account | | `standing`, `humanize` (no `esi`) | |
 | `discord` | `discord/`: Discord: connecting an account, the bot's servers (roles by rule, members, private channels, ops announced) and direct-message notifications | | `discord` (the API client), `standing` (no `esi`) | |
 | `swarm` | `swarm/`: Shared Cache: the signed, spot-checked sharing of public data between instances (see the wiki's [Swarm Cache](https://natems.dev/EveSynapse/evesynapse/wiki/Swarm-Cache) page) | | `humanize` | |
 | `intel` | `intel/`: Intel: the killboard, the d-scan and intel parsers' pages, intel channels, the synthesized feed and workbench, pilot dossiers, and the public wars, incursions and faction-warfare pages. The parsers and synthesis live in core and the `intelanalyze`/`intelchat` packages; the module is their pages | | `humanize` (no `db/sqlc`) | |

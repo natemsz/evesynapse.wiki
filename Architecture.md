@@ -7,7 +7,7 @@ directory and package.
 EveSynapse is one Go program, a server that renders its pages itself
 (`html/template`) over PostgreSQL 16 or newer (the live deployment
 runs 18.6) and CCP's ESI API. Everything is in
-one Go module, `evesynapse`, of 73 packages.
+one Go module, `evesynapse`, of 74 packages.
 
 ## How data moves
 
@@ -71,7 +71,7 @@ rules behind this design.
 | --- | --- | --- |
 | Entry points | `cmd/` | thin `main` packages: the server, the dev server, and the maintainer tools |
 | Core | `internal/app` | the application: sign-in, routing, page rendering, the background worker, and every page that is not an optional module |
-| Modules | `internal/app/<module>/` | 24 optional features, each a package that registers itself through one contract |
+| Modules | `internal/app/<module>/` | 25 optional features, each a package that registers itself through one contract |
 | Foundation | `internal/*` | the database, the ESI client, and the engines and helpers that core and modules share |
 
 Imports only point down the table. Three rules keep it that way:
@@ -160,6 +160,7 @@ link" on the [Configuration](Configuration) page.
 | Doctrines | doctrines and corporate loadouts | Fitting | `fitview` |
 | Ship Replacement | the corporation's ship replacement program | | `standing` |
 | Groups | special-interest groups | | `standing` |
+| Communities | groups of players outside the game's corporations | | `standing`, `humanize` |
 | Discord | account linking and the bot ([Discord](Discord)) | | `discord`, `standing` |
 | Shared Cache | instance-to-instance sharing ([Swarm Cache](Swarm-Cache)) | | |
 | Intel | killboard, d-scan, intel channels, feed, dossiers, wars | | |
@@ -167,8 +168,8 @@ link" on the [Configuration](Configuration) page.
 | Trade Ideas | stored trade-idea answers | | `ideas` |
 
 Every module also uses the contract and logging; all but Intel use
-the database, and all but Public Fits, Groups and Discord use the
-ESI client.
+the database, and all but Public Fits, Groups, Communities and
+Discord use the ESI client.
 
 Public Fits and Doctrines list Fitting as a requirement in their
 manifests. The build tool adds Fitting, and the two modules reach it

@@ -95,6 +95,18 @@ environment win). Then open <http://localhost:8080>:
   render from worker-warmed snapshots only, and show a plain
   "needs the role" state when ESI refused the dataset for want of
   an in-game role: see [Token Refresh and Caching](Token-Refresh-and-Caching).
+- `/fleets/`: Fleets: upcoming fleets, with sign-ups. Open to
+  anyone at the level each fleet allows
+- `/fleets/plan`: plan a fleet
+- `/fleets/<id>/`: one fleet, with its composition, report and
+  ship replacement pages under it
+- `/fleets/history/`: past fleets
+- `/fleets/leaderboard/`: Fleet Leaderboards (public)
+- `/fleets/permissions/`: who else plans fleets and keeps doctrines
+  for an alliance or community
+- `/fleets/communities/`: Communities: the public directory and each
+  community's page
+- `/f/<token>/`: a fleet's share link
 - `/doctrines/`: the corporation's doctrines: the fleet
   compositions it flies (requires a character in the corporation)
 - `/doctrines/fits/`: Corporate Loadouts: the fittings behind
